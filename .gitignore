@@ -19,3 +19,5 @@ Thumbs.db
 *.log
 # Script de configuração mantido apenas localmente
 subir-github.ps1
+
+atualizar-github.ps1
