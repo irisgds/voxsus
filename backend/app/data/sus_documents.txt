@@ -1,0 +1,19 @@
+# Base documental fictícia - VOXSUS Demo
+
+## O que é o SUS?
+O Sistema Único de Saúde (SUS) é o sistema público de saúde do Brasil. Ele oferece atendimento gratuito para toda a população.
+
+## Como agendar uma consulta?
+Para agendar uma consulta no SUS, procure a Unidade Básica de Saúde (UBS) mais próxima da sua casa. Leve seus documentos: RG, CPF e comprovante de residência.
+
+## Direitos do paciente no SUS
+Todo cidadão tem direito ao atendimento gratuito, ao atendimento digno e respeitoso, e ao atendimento em caso de emergência.
+
+## Vacinas no SUS
+As vacinas são oferecidas gratuitamente nos postos de saúde. Procure a UBS mais próxima para saber o calendário de vacinação.
+
+## Medicamentos gratuitos
+O SUS oferece medicamentos gratuitos através da Farmácia Popular e das farmácias das unidades básicas de saúde.
+
+---
+*Aviso: Este conteúdo é fictício e serve apenas para demonstração do VOXSUS.*

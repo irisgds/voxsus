@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-voxsus-light text-voxsus-dark antialiased;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-voxsus-primary outline-offset-2 rounded;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-voxsus-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors focus-visible:outline-2 focus-visible:outline-voxsus-primary focus-visible:outline-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-voxsus-secondary text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors focus-visible:outline-2 focus-visible:outline-voxsus-secondary focus-visible:outline-offset-2;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-voxsus-primary focus:border-voxsus-primary outline-none transition-all;
+  }
+
+  .alto-contraste {
+    @apply bg-black text-white;
+  }
+
+  .alto-contraste .card {
+    @apply bg-black border-white text-white;
+  }
+
+  .alto-contraste .input-field {
+    @apply bg-black text-white border-white;
+  }
+
+  .texto-ampliado {
+    font-size: 1.5rem;
+  }
+
+  .texto-ampliado .input-field,
+  .texto-ampliado button,
+  .texto-ampliado .btn-primary,
+  .texto-ampliado .btn-secondary {
+    font-size: 1.25rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
