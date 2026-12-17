@@ -17,3 +17,5 @@ Thumbs.db
 
 # Logs
 *.log
+# Script de configuração mantido apenas localmente
+subir-github.ps1
