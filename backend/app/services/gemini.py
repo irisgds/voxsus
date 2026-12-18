@@ -1,41 +1,80 @@
 import os
-import google.generativeai as genai
+from pathlib import Path
+
 from dotenv import load_dotenv
+from google import genai
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parents[2]
+ENV_FILE = BASE_DIR / ".env"
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+load_dotenv(dotenv_path=ENV_FILE, override=True)
 
-if GEMINI_API_KEY and GEMINI_API_KEY != "sua_chave_da_gemini_aqui":
-    genai.configure(api_key=GEMINI_API_KEY)
-    model = genai.GenerativeModel("gemini-1.5-flash")
-else:
-    model = None
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+
+MODEL_NAME = "gemini-3.8-flash"
+
+client = (
+    genai.Client(api_key=GEMINI_API_KEY)
+    if GEMINI_API_KEY and GEMINI_API_KEY != "sua_chave_da_gemini_aqui"
+    else None
+)
+
 
 async def gerar_resposta_simples(pergunta: str) -> str:
-    """
-    Gera uma resposta em linguagem simples usando a Gemini API.
-    Se a chave não estiver configurada, retorna uma resposta de fallback.
-    """
-    if not model:
+
+    if client is None:
         return (
-            "Desculpe, a IA não está configurada no momento. "
-            "Configure a GEMINI_API_KEY no arquivo .env para usar esta funcionalidade."
+            "A inteligência artificial não está configurada. "
+            "Verifique a configuração da chave Gemini no backend."
         )
 
     prompt = f"""
-    Você é um assistente de saúde pública do SUS (Sistema Único de Saúde).
-    Responda à pergunta abaixo em linguagem simples, clara e acessível.
-    Evite termos técnicos difíceis. Se precisar usar um termo técnico, explique-o em palavras simples.
-    Lembre-se: esta é uma informação educativa e não substitui o atendimento de um profissional de saúde.
-    
-    Pergunta: {pergunta}
-    
-    Resposta em linguagem simples:
-    """
-    
+Você é um assistente de informação sobre saúde pública do SUS.
+
+Regras obrigatórias:
+- Responda em português do Brasil.
+- Utilize linguagem simples, clara e acessível.
+- Explique termos técnicos quando necessário.
+- Não invente informações.
+- Não faça diagnósticos nem prescreva tratamentos.
+- Oriente a procurar um profissional de saúde quando necessário.
+- Deixe claro que suas respostas são educativas e não substituem atendimento profissional.
+- Se perguntarem o telefone do SAMU no Brasil, informe 192.
+- Nunca informe 190 como telefone do SAMU.
+- Em situações de emergência, oriente a procurar atendimento imediato.
+
+Pergunta: {pergunta}
+
+Resposta em linguagem simples:
+"""
+
     try:
-        response = await model.generate_content_async(prompt)
-        return response.text
-    except Exception as e:
-        return f"Erro ao gerar resposta: {str(e)}"
+        response = await client.aio.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+
+        if not response.text:
+            return (
+                "Não consegui gerar uma resposta. "
+                "Tente reformular sua pergunta."
+            )
+
+        return response.text.strip()
+
+    except Exception as erro:
+        registro = BASE_DIR / "gemini_error.log"
+
+        with open(registro, "a", encoding="utf-8") as log:
+            log.write(
+                f"\nErro: {type(erro).__name__}: {erro}\n"
+            )
+
+        print(
+            f"Erro na API Gemini: {type(erro).__name__}: {erro}"
+        )
+
+        return (
+            "Não foi possível obter uma resposta neste momento. "
+            "Tente novamente em alguns instantes."
+        )

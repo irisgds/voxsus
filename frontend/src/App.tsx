@@ -1,91 +1,157 @@
-import { useState } from 'react'
-import { Mic, Volume2, VolumeX, Edit3, History, Contrast, Zap, AlertTriangle, Typewriter } from 'lucide-react'
+﻿import { useState } from 'react'
+import {
+  Mic, Contrast, Type, AlertTriangle, HeartPulse,
+  ShieldCheck, MessageCircle, Accessibility, Phone
+} from 'lucide-react'
 import { Microfone } from './components/Microfone'
 import { TextoInput } from './components/TextoInput'
 import { Resposta } from './components/Resposta'
 import { Historico } from './components/Historico'
-import { Acesso } from './components/Acesso'
 
 export default function App() {
   const [modoAltoContraste, setModoAltoContraste] = useState(false)
   const [textoAmpliado, setTextoAmpliado] = useState(false)
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${modoAltoContraste ? 'alto-contraste' : 'bg-voxsus-light text-voxsus-dark'} ${textoAmpliado ? 'texto-ampliado' : ''} font-sans`}>
-      {/* Cabeçalho */}
-      <header className="border-b border-gray-200 alto-contraste:border-white pb-6">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className={`min-h-screen font-sans transition-colors duration-300 ${modoAltoContraste ? 'alto-contraste' : 'bg-slate-50 text-slate-800'} ${textoAmpliado ? 'texto-ampliado' : ''}`}>
+      <header className="relative overflow-hidden bg-gradient-to-r from-blue-950 via-blue-800 to-teal-700 text-white shadow-lg">
+        <div className="absolute inset-0 opacity-10" aria-hidden="true">
+          <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full border-[35px] border-white" />
+          <div className="absolute right-40 -bottom-40 h-72 w-72 rounded-full border-[25px] border-white" />
+        </div>
+
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-voxsus-primary rounded-lg flex items-center justify-center">
-                <Typewriter className="w-5 h-5 text-white" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30">
+                <HeartPulse className="h-7 w-7" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-voxsus-primary alto-contraste:text-white tracking-tight">VOXSUS</h1>
-                <p className="text-sm text-gray-600 alto-contraste:text-gray-300">Saúde pública por voz e texto</p>
+                <h1 className="text-3xl font-extrabold tracking-tight">VOXSUS</h1>
+                <p className="text-sm text-blue-100">Saúde pública por voz e texto</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap gap-2">
               <button
+                type="button"
                 onClick={() => setModoAltoContraste(!modoAltoContraste)}
-                className="p-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 alto-contraste:bg-black alto-contraste:border-white alto-contraste:text-white transition-colors"
-                aria-label={modoAltoContraste ? 'Desativar alto contraste' : 'Ativar alto contraste'}
-                title={modoAltoContraste ? 'Desativar alto contraste' : 'Ativar alto contraste'}
+                aria-pressed={modoAltoContraste}
+                aria-label="Alternar alto contraste"
+                className="flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold transition hover:bg-white/20 focus-visible:outline-white"
               >
-                <Contrast className="w-5 h-5" />
+                <Contrast className="h-5 w-5" />
+                <span>Contraste</span>
               </button>
               <button
+                type="button"
                 onClick={() => setTextoAmpliado(!textoAmpliado)}
-                className="p-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 alto-contraste:bg-black alto-contraste:border-white alto-contraste:text-white transition-colors"
-                aria-label={textoAmpliado ? 'Reduzir texto' : 'Ampliar texto'}
-                title={textoAmpliado ? 'Reduzir texto' : 'Ampliar texto'}
+                aria-pressed={textoAmpliado}
+                aria-label="Alternar texto ampliado"
+                className="flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-3 py-2 text-sm font-semibold transition hover:bg-white/20 focus-visible:outline-white"
               >
-                <Zap className="w-5 h-5" />
+                <Type className="h-5 w-5" />
+                <span>{textoAmpliado ? 'Texto normal' : 'Aumentar texto'}</span>
               </button>
             </div>
+          </div>
+
+          <div className="max-w-3xl pb-2 pt-3">
+            <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-teal-100">
+              <Accessibility className="h-4 w-4" />
+              ACESSIBILIDADE E INCLUSÃO
+            </span>
+            <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
+              Informação em saúde que fala a sua língua.
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">
+              Faça perguntas por voz ou texto e receba informações sobre o SUS de forma simples e acessível.
+            </p>
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Aviso legal */}
-        <div className="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg alto-contraste:bg-amber-900/30 alto-contraste:border-amber-700">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-amber-600 alto-contraste:text-amber-400 flex-shrink-0 mt-0.5" />
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <section className="mb-8 grid gap-4 sm:grid-cols-3" aria-label="Recursos da plataforma">
+          <div className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
+            <div className="rounded-xl bg-blue-50 p-3 text-blue-700">
+              <Mic className="h-6 w-6" />
+            </div>
             <div>
-              <h3 className="font-semibold text-amber-800 alto-contraste:text-amber-200 mb-1">Aviso importante</h3>
-              <p className="text-sm text-amber-700 alto-contraste:text-amber-300">
-                Esta plataforma é informativa e <strong>não substitui</strong> o atendimento, diagnóstico ou orientação de um profissional de saúde. Em caso de emergência, procure uma unidade de saúde ou ligue 190 (SAMU).
-              </p>
+              <p className="font-bold text-slate-800">Pergunte por voz</p>
+              <p className="text-xs text-slate-500">Fale naturalmente</p>
             </div>
           </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-teal-100 bg-white p-4 shadow-sm">
+            <div className="rounded-xl bg-teal-50 p-3 text-teal-700">
+              <MessageCircle className="h-6 w-6" />
+            </div>
+            <div>
+              <p className="font-bold text-slate-800">Receba respostas</p>
+              <p className="text-xs text-slate-500">Texto simples e áudio</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+            <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700">
+              <ShieldCheck className="h-6 w-6" />
+            </div>
+            <div>
+              <p className="font-bold text-slate-800">Acesso inclusivo</p>
+              <p className="text-xs text-slate-500">Recursos de acessibilidade</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-8 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 shadow-sm" aria-labelledby="emergencia-titulo">
+          <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <div className="rounded-xl bg-amber-100 p-3 text-amber-700">
+                <AlertTriangle className="h-6 w-6" />
+              </div>
+              <div>
+                <h2 id="emergencia-titulo" className="font-bold text-amber-950">Atenção: em caso de emergência médica</h2>
+                <p className="mt-1 text-sm leading-relaxed text-amber-900">
+                  Esta plataforma é informativa e não substitui atendimento profissional. Em situações de urgência ou emergência médica, ligue para o SAMU.
+                </p>
+              </div>
+            </div>
+            <a
+              href="tel:192"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-red-700 px-6 py-3 font-extrabold text-white shadow-sm transition hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+              aria-label="Ligar para o SAMU, número 192"
+            >
+              <Phone className="h-5 w-5" />
+              SAMU 192
+            </a>
+          </div>
+        </section>
+
+        <div className="mb-5">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-800">Como podemos ajudar?</h2>
+          <p className="mt-1 text-sm text-slate-500">Escolha como deseja conversar com a VOXSUS.</p>
         </div>
 
-        {/* Área principal */}
-        <div className="grid lg:grid-cols-12 gap-8">
-          {/* Coluna esquerda: entrada */}
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          <section className="space-y-6 lg:col-span-7" aria-label="Envio de perguntas">
             <Microfone />
             <TextoInput />
-          </div>
+          </section>
 
-          {/* Coluna direita: resposta e histórico */}
-          <div className="lg:col-span-5 space-y-6">
+          <section className="space-y-6 lg:col-span-5" aria-label="Respostas e histórico">
             <Resposta />
             <Historico />
-          </div>
+          </section>
         </div>
       </main>
 
-      {/* Rodapé */}
-      <footer className="border-t border-gray-200 alto-contraste:border-white bg-white alto-contraste:bg-black mt-auto py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-4">
-          <p className="text-sm text-gray-500 alto-contraste:text-gray-400">
-            Dados fictícios utilizados apenas para demonstração. Sem dados reais de pacientes.
+      <footer className="mt-12 border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-7 text-center sm:px-6 lg:px-8">
+          <p className="text-sm text-slate-500">
+            <ShieldCheck className="mr-1 inline h-4 w-4 text-teal-600" />
+            Dados fictícios utilizados apenas para demonstração. Nenhum dado real de paciente.
           </p>
-          <p className="text-xs text-gray-400 alto-contraste:text-gray-500">
-            VOXSUS - Hackathon 2026 | Acessibilidade e inclusão na informação sobre o SUS
+          <p className="text-xs text-slate-400">
+            VOXSUS | Hackathon Tech Girls 2026 | Acessibilidade e inclusão no acesso à informação sobre o SUS.
           </p>
         </div>
       </footer>

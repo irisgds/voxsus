@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+﻿import { useState, useRef, useEffect } from 'react'
 import { Mic, MicOff } from 'lucide-react'
 
 export function Microfone() {
@@ -8,75 +8,105 @@ export function Microfone() {
   const recognitionRef = useRef<any>(null)
 
   useEffect(() => {
-    const SpeechRecognition = window.webkitSpeechRecognition || window.SpeechRecognition
-    if (SpeechRecognition) {
-      recognitionRef.current = new SpeechRecognition()
-      recognitionRef.current.lang = 'pt-BR'
-      recognitionRef.current.continuous = false
-      recognitionRef.current.interimResults = false
+    const SpeechRecognition =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition
 
-      recognitionRef.current.onresult = (event: any) => {
-        const resultado = event.results[0][0].transcript
-        setTexto(resultado)
-        setErro(null)
-      }
+    if (!SpeechRecognition) {
+      setErro('Seu navegador não suporta reconhecimento de voz. Utilize o Google Chrome.')
+      return
+    }
 
-      recognitionRef.current.onerror = (event: any) => {
-        setErro('Não foi possível capturar o áudio. Tente novamente.')
-        setEscutando(false)
-      }
+    const recognition = new SpeechRecognition()
+    recognition.lang = 'pt-BR'
+    recognition.continuous = false
+    recognition.interimResults = false
 
-      recognitionRef.current.onend = () => {
-        setEscutando(false)
-      }
+    recognition.onresult = (event: any) => {
+      const resultado = event.results[0][0].transcript.trim()
+
+      setTexto(resultado)
+      setErro(null)
+
+      window.dispatchEvent(
+        new CustomEvent('voxsus-texto-reconhecido', {
+          detail: { texto: resultado },
+        })
+      )
+    }
+
+    recognition.onerror = () => {
+      setErro('Não foi possível capturar o áudio. Verifique a permissão do microfone e tente novamente.')
+      setEscutando(false)
+    }
+
+    recognition.onend = () => {
+      setEscutando(false)
+    }
+
+    recognitionRef.current = recognition
+
+    return () => {
+      recognition.stop()
+      recognitionRef.current = null
     }
   }, [])
 
   const iniciarEscuta = () => {
     if (!recognitionRef.current) {
-      setErro('Seu navegador não suporta reconhecimento de voz.')
+      setErro('Reconhecimento de voz indisponível neste navegador.')
       return
     }
+
     setTexto('')
     setErro(null)
-    setEscutando(true)
+
     try {
       recognitionRef.current.start()
+      setEscutando(true)
     } catch {
-      setErro('Erro ao iniciar o microfone.')
+      setErro('Não foi possível iniciar o microfone. Tente novamente.')
       setEscutando(false)
     }
   }
 
   const pararEscuta = () => {
-    if (recognitionRef.current) {
-      recognitionRef.current.stop()
-    }
+    recognitionRef.current?.stop()
     setEscutando(false)
   }
 
   return (
     <div className="card">
       <div className="flex flex-col items-center gap-4">
-        <div className="w-24 h-24 rounded-full flex items-center justify-center mb-2 transition-all duration-300"
-             className={escutando ? 'bg-red-500 animate-pulse' : 'bg-voxsus-primary'}>
+        <div className={`mb-2 flex h-24 w-24 items-center justify-center rounded-full transition-all duration-300 ${escutando ? 'animate-pulse bg-red-500' : 'bg-voxsus-primary'}`}>
           <button
+            type="button"
             onClick={escutando ? pararEscuta : iniciarEscuta}
             aria-label={escutando ? 'Parar gravação' : 'Iniciar gravação por voz'}
-            className="w-14 h-14 rounded-full bg-white text-voxsus-primary flex items-center justify-center shadow-lg hover:scale-105 transition-transform focus:outline-none"
+            aria-pressed={escutando}
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-voxsus-primary shadow-lg transition-transform hover:scale-105"
           >
-            {escutando ? <MicOff className="w-7 h-7" /> : <Mic className="w-7 h-7" />}
+            {escutando ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
           </button>
         </div>
-        <p className="text-sm font-medium text-voxsus-primary">{escutando ? 'Ouvindo... fale agora' : 'Toque no microfone para falar'}</p>
+
+        <p className="text-sm font-medium text-voxsus-primary">
+          {escutando ? 'Ouvindo... fale agora' : 'Toque no microfone para falar'}
+        </p>
+
         {erro && (
-          <div className="w-full px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+          <div role="alert" className="w-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {erro}
           </div>
         )}
+
         {texto && (
-          <div className="w-full px-4 py-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
-            <span className="font-semibold">Você disse:</span> <span className="ml-2">{texto}</span>
+          <div className="w-full rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+            <span className="font-semibold">Você disse:</span>
+            <span className="ml-2">{texto}</span>
+            <p className="mt-2 text-xs text-blue-700">
+              Confira o texto no campo abaixo antes de enviar.
+            </p>
           </div>
         )}
       </div>

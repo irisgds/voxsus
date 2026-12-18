@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { History, RefreshCw } from 'lucide-react'
+﻿import { useState, useEffect } from 'react'
+import { History, RefreshCw, Trash2, MessageSquareText, Clock } from 'lucide-react'
 
 interface ItemHistorico {
   pergunta: string
@@ -12,63 +12,85 @@ export function Historico() {
   const [expanded, setExpanded] = useState<number | null>(null)
 
   useEffect(() => {
-    const handler = (e: CustomEvent) => {
+    const handler = (e: Event) => {
+      const evento = e as CustomEvent
       const item: ItemHistorico = {
-        pergunta: e.detail.texto || '',
-        resposta: e.detail.resposta || '',
+        pergunta: evento.detail?.texto || '',
+        resposta: evento.detail?.resposta || '',
         timestamp: new Date(),
       }
       setItens((prev) => [item, ...prev])
     }
-    window.addEventListener('voxsus-nova-resposta', handler as any)
-    return () => window.removeEventListener('voxsus-nova-resposta', handler as any)
+
+    window.addEventListener('voxsus-nova-resposta', handler)
+    return () => window.removeEventListener('voxsus-nova-resposta', handler)
   }, [])
 
   const limparHistorico = () => {
     setItens([])
+    setExpanded(null)
   }
 
   return (
-    <div className="card">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold text-voxsus-dark flex items-center gap-2">
-          <History className="w-4 h-4" /> Histórico da sessão
-        </h3>
+    <div className="card overflow-hidden">
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl bg-blue-50 p-2.5 text-blue-700">
+            <History className="h-5 w-5" />
+          </div>
+          <div>
+            <h3 className="font-bold text-slate-800">Histórico da sessão</h3>
+            <p className="text-xs text-slate-500">
+              {itens.length === 1 ? '1 interação registrada' : `${itens.length} interações registradas`}
+            </p>
+          </div>
+        </div>
         <button
+          type="button"
           onClick={limparHistorico}
           disabled={itens.length === 0}
-          className="text-xs text-gray-500 hover:text-red-500 disabled:opacity-50 underline"
+          className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Limpar histórico"
         >
+          <Trash2 className="h-4 w-4" />
           Limpar
         </button>
       </div>
 
       {itens.length === 0 ? (
-        <div className="text-center py-8 text-gray-400 text-sm">
-          <p>Nenhuma interação ainda.</p>
+        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
+          <MessageSquareText className="mx-auto mb-3 h-9 w-9 text-slate-300" />
+          <p className="font-semibold text-slate-600">Nenhuma interação ainda.</p>
+          <p className="mt-1 text-xs text-slate-400">Suas perguntas e respostas aparecerão aqui.</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
           {itens.map((item, index) => (
-            <div key={index} className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-colors">
-              <div className="flex justify-between items-start mb-2">
-                <span className="text-xs text-gray-500 font-medium">Pergunta</span>
-                <span className="text-xs text-gray-400">{item.timestamp.toLocaleTimeString('pt-BR')}</span>
+            <article key={`${item.timestamp.getTime()}-${index}`} className="rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-200 hover:shadow-sm">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Pergunta</span>
+                <span className="flex items-center gap-1 text-xs text-slate-400">
+                  <Clock className="h-3 w-3" />
+                  {item.timestamp.toLocaleTimeString('pt-BR')}
+                </span>
               </div>
-              <p className="text-sm text-voxsus-dark mb-2">{item.pergunta}</p>
+              <p className="mb-3 text-sm leading-relaxed text-slate-700">{item.pergunta}</p>
               <button
+                type="button"
                 onClick={() => setExpanded(expanded === index ? null : index)}
-                className="text-xs text-voxsus-primary underline hover:text-voxsus-secondary flex items-center gap-1"
+                className="flex items-center gap-1.5 rounded-lg text-xs font-semibold text-teal-700 transition hover:text-teal-900 focus-visible:outline-2 focus-visible:outline-teal-700"
+                aria-expanded={expanded === index}
               >
                 {expanded === index ? 'Ocultar resposta' : 'Ver resposta'}
-                {expanded === index ? <RefreshCw className="w-3 h-3" /> : null}
+                <RefreshCw className={`h-3 w-3 transition-transform ${expanded === index ? 'rotate-180' : ''}`} />
               </button>
               {expanded === index && (
-                <div className="mt-2 pt-2 border-t border-gray-100">
-                  <p className="text-sm text-gray-700 bg-gray-50 p-2 rounded">{item.resposta}</p>
+                <div className="mt-3 rounded-lg border border-teal-100 bg-teal-50 p-3">
+                  <p className="mb-1 text-xs font-bold uppercase tracking-wide text-teal-800">Resposta</p>
+                  <p className="text-sm leading-relaxed text-slate-700">{item.resposta}</p>
                 </div>
               )}
-            </div>
+            </article>
           ))}
         </div>
       )}

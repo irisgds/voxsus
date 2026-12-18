@@ -1,99 +1,108 @@
-import { useState, useEffect, useRef } from 'react'
-import { Volume2, VolumeX, RefreshCw, Pause, Play } from 'lucide-react'
+﻿import { useState, useEffect, useRef } from 'react'
+import { Volume2, VolumeX, Play } from 'lucide-react'
 
 export function Resposta() {
   const [resposta, setResposta] = useState<string | null>(null)
   const [reproduzindo, setReproduzindo] = useState(false)
-  const [interrompido, setInterrompido] = useState(false)
-  const utteranceRef = useRef<any>(null)
-
-  useEffect(() => {
-    const handler = (e: CustomEvent) => {
-      setResposta(e.detail.resposta || 'Resposta recebida.')
-      setReproduzindo(false)
-      setInterrompido(false)
-    }
-    window.addEventListener('voxsus-nova-resposta', handler as any)
-    return () => window.removeEventListener('voxsus-nova-resposta', handler as any)
-  }, [])
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
 
   const falar = (texto: string) => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel()
-      const utt = new SpeechSynthesisUtterance(texto)
-      utt.lang = 'pt-BR'
-      utt.rate = 0.9
-      utt.pitch = 1
-      utt.onstart = () => setReproduzindo(true)
-      utt.onend = () => setReproduzindo(false)
-      utt.onerror = () => setReproduzindo(false)
-      utteranceRef.current = utt
-      window.speechSynthesis.speak(utt)
-    }
+    if (!('speechSynthesis' in window)) return
+
+    window.speechSynthesis.cancel()
+
+    const utterance = new SpeechSynthesisUtterance(texto)
+    utterance.lang = 'pt-BR'
+    utterance.rate = 0.9
+    utterance.pitch = 1
+
+    utterance.onstart = () => setReproduzindo(true)
+    utterance.onend = () => setReproduzindo(false)
+    utterance.onerror = () => setReproduzindo(false)
+
+    utteranceRef.current = utterance
+    window.speechSynthesis.speak(utterance)
   }
 
-  const reproduzirNovamente = () => {
+  useEffect(() => {
+    const handler = (evento: Event) => {
+      const detalhe = (evento as CustomEvent).detail
+      const novaResposta =
+        detalhe?.resposta || 'Resposta recebida, mas o conteúdo não foi identificado.'
+
+      setResposta(novaResposta)
+    }
+
+    window.addEventListener('voxsus-nova-resposta', handler)
+
+    return () => {
+      window.removeEventListener('voxsus-nova-resposta', handler)
+      window.speechSynthesis?.cancel()
+    }
+  }, [])
+
+  useEffect(() => {
     if (resposta) {
-      setInterrompido(false)
       falar(resposta)
     }
+  }, [resposta])
+
+  const reproduzirNovamente = () => {
+    if (resposta) falar(resposta)
   }
 
   const interromper = () => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel()
       setReproduzindo(false)
-      setInterrompido(true)
     }
   }
 
-  useEffect(() => {
-    if (resposta && !reproduzindo && !interrompido) {
-      falar(resposta)
-    }
-  }, [resposta, reproduzindo, interrompido])
-
   return (
     <div className="card">
-      <h3 className="font-semibold text-voxsus-dark mb-4 flex items-center gap-2">
-        <Volume2 className="w-4 h-4" /> Resposta da VOXSUS
+      <h3 className="mb-4 flex items-center gap-2 font-semibold text-voxsus-dark">
+        <Volume2 className="h-4 w-4" />
+        Resposta da VOXSUS
       </h3>
 
       {resposta ? (
         <div className="space-y-4">
-          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 text-voxsus-dark leading-relaxed">
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 leading-relaxed text-voxsus-dark">
             {resposta}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <button
+              type="button"
               onClick={reproduzirNovamente}
               disabled={reproduzindo}
-              className="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-secondary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
-              {reproduzindo ? (
-                <Pause className="w-4 h-4" />
-              ) : (
-                <Play className="w-4 h-4" />
-              )}
-              {reproduzindo ? 'Pausar' : 'Ouvir novamente'}
+              <Play className="h-4 w-4" />
+              {reproduzindo ? 'Reproduzindo...' : 'Ouvir novamente'}
             </button>
+
             <button
+              type="button"
               onClick={interromper}
-              className="px-4 py-3 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition-colors flex items-center gap-2"
+              disabled={!reproduzindo}
+              className="flex items-center justify-center gap-2 rounded-lg bg-gray-100 px-4 py-3 font-semibold text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <VolumeX className="w-4 h-4" /> Interromper
+              <VolumeX className="h-4 w-4" />
+              Interromper
             </button>
           </div>
 
           {reproduzindo && (
-            <p className="text-xs text-green-600 bg-green-50 px-3 py-2 rounded">Reproduzindo áudio...</p>
+            <p role="status" className="rounded bg-green-50 px-3 py-2 text-xs text-green-700">
+              Reproduzindo áudio...
+            </p>
           )}
         </div>
       ) : (
-        <div className="text-center py-10 text-gray-400">
+        <div className="py-10 text-center text-gray-400">
           <p>Nenhuma resposta ainda.</p>
-          <p className="text-xs mt-2">Faça uma pergunta por voz ou texto.</p>
+          <p className="mt-2 text-xs">Faça uma pergunta por voz ou texto.</p>
         </div>
       )}
     </div>

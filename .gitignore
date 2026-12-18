@@ -21,3 +21,7 @@ Thumbs.db
 subir-github.ps1
 
 atualizar-github.ps1
+__pycache__/
+*.py[cod]
+gemini_error.log
+.venv/
