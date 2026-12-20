@@ -1,5 +1,20 @@
-﻿import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Volume2, VolumeX, Play } from 'lucide-react'
+
+function prepararTextoParaFala(texto: string) {
+  return texto
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/__(.*?)__/g, '$1')
+    .replace(/[*_~#]/g, '')
+    .replace(/^\s*[-•]\s+/gm, '')
+    .replace(/^\s*\d+\.\s+/gm, '')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '. ')
+    .trim()
+}
 
 export function Resposta() {
   const [resposta, setResposta] = useState<string | null>(null)
@@ -11,7 +26,10 @@ export function Resposta() {
 
     window.speechSynthesis.cancel()
 
-    const utterance = new SpeechSynthesisUtterance(texto)
+    const textoLimpo = prepararTextoParaFala(texto)
+    if (!textoLimpo) return
+
+    const utterance = new SpeechSynthesisUtterance(textoLimpo)
     utterance.lang = 'pt-BR'
     utterance.rate = 0.9
     utterance.pitch = 1
@@ -42,9 +60,7 @@ export function Resposta() {
   }, [])
 
   useEffect(() => {
-    if (resposta) {
-      falar(resposta)
-    }
+    if (resposta) falar(resposta)
   }, [resposta])
 
   const reproduzirNovamente = () => {
@@ -60,14 +76,14 @@ export function Resposta() {
 
   return (
     <div className="card">
-      <h3 className="mb-4 flex items-center gap-2 font-semibold text-voxsus-dark">
+      <h3 className="mb-4 flex items-center gap-2 font-semibold text-white frase-destaque">
         <Volume2 className="h-4 w-4" />
         Resposta da VOXSUS
       </h3>
 
       {resposta ? (
         <div className="space-y-4">
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 leading-relaxed text-voxsus-dark">
+          <div className="frase-destaque bloco-resposta p-4 leading-relaxed">
             {resposta}
           </div>
 
@@ -86,7 +102,7 @@ export function Resposta() {
               type="button"
               onClick={interromper}
               disabled={!reproduzindo}
-              className="flex items-center justify-center gap-2 rounded-lg bg-gray-100 px-4 py-3 font-semibold text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded-lg bg-blue-950 px-4 py-3 font-semibold text-white transition-colors hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <VolumeX className="h-4 w-4" />
               Interromper
@@ -94,13 +110,13 @@ export function Resposta() {
           </div>
 
           {reproduzindo && (
-            <p role="status" className="rounded bg-green-50 px-3 py-2 text-xs text-green-700">
+            <p role="status" className="rounded bg-blue-100 px-3 py-2 text-xs text-blue-950">
               Reproduzindo áudio...
             </p>
           )}
         </div>
       ) : (
-        <div className="py-10 text-center text-gray-400">
+        <div className="py-10 text-center text-blue-100 frase-destaque">
           <p>Nenhuma resposta ainda.</p>
           <p className="mt-2 text-xs">Faça uma pergunta por voz ou texto.</p>
         </div>
@@ -108,3 +124,5 @@ export function Resposta() {
     </div>
   )
 }
+
+

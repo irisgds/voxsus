@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -8,12 +8,12 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-blue-50 text-slate-800 antialiased;
     min-height: 100vh;
   }
 
   :focus-visible {
-    outline: 3px solid #0f766e;
+    outline: 3px solid #1d4ed8;
     outline-offset: 3px;
   }
 
@@ -22,8 +22,8 @@
   }
 
   ::selection {
-    background: #bfdbfe;
-    color: #172554;
+    background: #99f6e4;
+    color: #134e4a;
   }
 }
 
@@ -33,11 +33,11 @@
   }
 
   .btn-secondary {
-    @apply rounded-xl bg-teal-700 px-6 py-3 font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal-800 hover:shadow-md focus-visible:outline-2 focus-visible:outline-teal-700 focus-visible:outline-offset-2;
+    @apply rounded-xl bg-blue-800 px-6 py-3 font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-900 hover:shadow-md focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:outline-offset-2;
   }
 
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 sm:p-6;
+    @apply rounded-2xl border border-blue-200 bg-blue-50 p-5 shadow-sm transition-all duration-200 sm:p-6;
   }
 
   .card:hover {
@@ -45,7 +45,7 @@
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 transition-all placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100;
+    @apply w-full rounded-xl border border-blue-300 bg-blue-50 px-4 py-3 text-slate-800 transition-all placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100;
   }
 
   .alto-contraste {
@@ -109,4 +109,205 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+
+
+
+
+/* IDENTIDADE VISUAL AZUL VOXSUS */
+.card {
+    background-color: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.input-field {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.input-field:focus {
+    background-color: #ffffff;
+    border-color: #2563eb;
+}
+
+footer {
+    background-color: #dbeafe;
+    border-color: #93c5fd;
+}
+
+main {
+    background-color: #dbeafe;
+    border-radius: 1.5rem;
+}
+
+
+
+/* VOXSUS - CARTOES AZUIS NO PADRAO VISUAL DO SUS */
+.card {
+    background-color: #005A9C !important;
+    border: 1px solid #004477;
+    color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 5px 16px rgba(0, 76, 140, 0.16);
+}
+
+.card h3,
+.card h3 *,
+.card > div > p,
+.card > div > div > p {
+    color: #ffffff;
+}
+
+.card .input-field {
+    background-color: #eaf4ff;
+    color: #123b60;
+    border-color: #b7d8f5;
+}
+
+.card .input-field::placeholder {
+    color: #52718f;
+}
+
+.card .btn-primary,
+.card .btn-secondary {
+    background-color: #003B66;
+    color: #ffffff;
+}
+
+.card .btn-primary:hover,
+.card .btn-secondary:hover {
+    background-color: #002F52;
+}
+
+.card article {
+    background-color: #dceeff;
+    border-color: #a8d0f2;
+    color: #123b60;
+}
+
+.card article p,
+.card article span,
+.card article h3 {
+    color: #123b60;
+}
+
+.card article button {
+    color: #075ca8;
+}
+
+.card .rounded-lg.bg-blue-100,
+.card .rounded-xl.bg-blue-100 {
+    color: #123b60;
+}
+
+
+
+/* AJUSTES DE CONTRASTE E ALINHAMENTO - VOXSUS */
+main > section[aria-label="Recursos da plataforma"] > div {
+    background-color: #005A9C !important;
+    border: 1px solid #004477 !important;
+    color: #ffffff !important;
+    min-height: 112px;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div > div:first-child {
+    background-color: #ffffff !important;
+    color: #ffffff !important;
+    flex-shrink: 0;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div > div:first-child svg {
+    color: #ffffff !important;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div p {
+    color: #ffffff !important;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div:hover {
+    background-color: #004477 !important;
+    border-color: #ffffff !important;
+}
+
+main .card {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+    main > section[aria-label="Recursos da plataforma"] > div {
+        min-height: 96px;
+    }
+}
+
+
+
+/* PALETA OFICIAL SUS - VOXSUS */
+.min-h-screen.font-sans:not(.alto-contraste) {
+    background-color: #D9E9F8 !important;
+}
+
+.card {
+    background-color: #005BAA !important;
+    border-color: #004987 !important;
+    color: #ffffff !important;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div {
+    background-color: #005BAA !important;
+    border-color: #004987 !important;
+    color: #ffffff !important;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div > div:first-child {
+    background-color: #003F7A !important;
+    color: #ffffff !important;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div > div:first-child svg {
+    color: #ffffff !important;
+}
+
+main > section[aria-label="Recursos da plataforma"] > div p {
+    color: #ffffff !important;
+}
+
+.card .input-field {
+    background-color: #EAF4FF !important;
+    color: #123B60 !important;
+}
+
+.card article {
+    background-color: #E3F0FC !important;
+    border-color: #B5D2ED !important;
+    color: #123B60 !important;
+}
+
+.card .btn-primary,
+.card .btn-secondary {
+    background-color: #003F7A !important;
+    color: #ffffff !important;
+}
+
+
+/* VOXSUS - FRASES EM RETANGULOS DE DESTAQUE */
+.frase-destaque {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.45rem 0.75rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff !important;
+    line-height: 1.5;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.bloco-resposta {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }

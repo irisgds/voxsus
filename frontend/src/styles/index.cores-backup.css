@@ -1,0 +1,115 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-blue-50 text-slate-800 antialiased;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 3px;
+  }
+
+  button, a, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #99f6e4;
+    color: #134e4a;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-xl bg-blue-800 px-6 py-3 font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-900 hover:shadow-md focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:outline-offset-2;
+  }
+
+  .btn-secondary {
+    @apply rounded-xl bg-blue-800 px-6 py-3 font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-900 hover:shadow-md focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:outline-offset-2;
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 sm:p-6;
+  }
+
+  .card:hover {
+    @apply shadow-md;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 transition-all placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-4 focus:ring-blue-100;
+  }
+
+  .alto-contraste {
+    @apply bg-black text-white;
+  }
+
+  .alto-contraste .card,
+  .alto-contraste header,
+  .alto-contraste footer {
+    @apply border-white bg-black text-white;
+  }
+
+  .alto-contraste .card p,
+  .alto-contraste .card h3,
+  .alto-contraste main h2,
+  .alto-contraste main h3 {
+    @apply text-white;
+  }
+
+  .alto-contraste .input-field {
+    @apply border-white bg-black text-white placeholder:text-gray-300;
+  }
+
+  .alto-contraste button {
+    @apply border-white;
+  }
+
+  .alto-contraste a {
+    @apply text-white;
+  }
+
+  .texto-ampliado {
+    font-size: 1.25rem;
+  }
+
+  .texto-ampliado .input-field,
+  .texto-ampliado button,
+  .texto-ampliado .btn-primary,
+  .texto-ampliado .btn-secondary {
+    font-size: 1.15em;
+    padding: 0.9rem 1.1rem;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+

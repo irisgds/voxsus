@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { Edit3, Send } from 'lucide-react'
 
 export function TextoInput() {
@@ -10,7 +10,7 @@ export function TextoInput() {
     const receberTexto = (evento: Event) => {
       const detalhe = (evento as CustomEvent).detail
       if (detalhe?.texto) {
-        setTexto(detalhe.texto)
+        setTexto(detalhe.texto.charAt(0).toLocaleUpperCase('pt-BR') + detalhe.texto.slice(1))
         setErro(null)
       }
     }
@@ -22,11 +22,19 @@ export function TextoInput() {
     }
   }, [])
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
 
-    const pergunta = texto.trim()
+    let pergunta = texto.trim()
+    pergunta = pergunta.charAt(0).toLocaleUpperCase('pt-BR') + pergunta.slice(1)
     if (!pergunta || enviando) return
+
+    // Acrescenta ponto de interrogacao quando estiver faltando.
+    if (!/[?!.]$/.test(pergunta)) {
+      pergunta += '?'
+    }
+
+    setTexto(pergunta)
 
     setEnviando(true)
     setErro(null)
@@ -38,10 +46,28 @@ export function TextoInput() {
         body: JSON.stringify({ texto: pergunta }),
       })
 
-      const data = await response.json()
+      const corpo = await response.text()
+
+      if (!corpo.trim()) {
+        throw new Error('O servidor retornou uma resposta vazia.')
+      }
+
+      let data: any
+
+      try {
+        data = JSON.parse(corpo)
+      } catch {
+        throw new Error('O servidor retornou uma resposta inválida.')
+      }
 
       if (!response.ok) {
         throw new Error(data.detail || data.erro || 'Não foi possível obter uma resposta.')
+      }
+
+      const respostaFinal = data.resposta || data.response || data.mensagem
+
+      if (!respostaFinal) {
+        throw new Error('A inteligência artificial não retornou uma resposta.')
       }
 
       window.dispatchEvent(
@@ -49,7 +75,7 @@ export function TextoInput() {
           detail: {
             ...data,
             texto: pergunta,
-            resposta: data.resposta || data.response || data.mensagem,
+            resposta: respostaFinal,
           },
         })
       )
@@ -57,7 +83,9 @@ export function TextoInput() {
       setTexto('')
     } catch (error) {
       const mensagem =
-        error instanceof Error ? error.message : 'Erro inesperado ao enviar sua pergunta.'
+        error instanceof Error
+          ? error.message
+          : 'Erro inesperado ao enviar sua pergunta.'
 
       setErro(`${mensagem} Verifique se o servidor está funcionando e tente novamente.`)
     } finally {
@@ -67,7 +95,7 @@ export function TextoInput() {
 
   return (
     <div className="card">
-      <h3 className="mb-4 flex items-center gap-2 font-semibold text-voxsus-dark">
+      <h3 className="mb-4 flex items-center gap-2 font-semibold text-white frase-destaque">
         <Edit3 className="h-4 w-4" />
         Digite sua pergunta
       </h3>
@@ -75,7 +103,14 @@ export function TextoInput() {
       <form onSubmit={handleSubmit} className="space-y-3">
         <textarea
           value={texto}
-          onChange={(e) => setTexto(e.target.value)}
+          onChange={(e) => {
+            const valor = e.target.value
+            setTexto(valor ? valor.charAt(0).toLocaleUpperCase('pt-BR') + valor.slice(1) : valor)
+          }}
+          onBlur={(e) => {
+            const valor = e.target.value.trim()
+            if (valor && !/[?!.]$/.test(valor)) setTexto(valor + '?')
+          }}
           placeholder="Ex: Como agendar uma consulta no SUS?"
           className="input-field min-h-[100px] resize-none"
           rows={3}
@@ -100,3 +135,7 @@ export function TextoInput() {
     </div>
   )
 }
+
+
+
+

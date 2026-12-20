@@ -1,3 +1,3 @@
-export function Acesso() {
+﻿export function Acesso() {
   return null
 }

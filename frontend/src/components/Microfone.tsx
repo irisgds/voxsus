@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Mic, MicOff } from 'lucide-react'
 
 export function Microfone() {
@@ -78,19 +78,19 @@ export function Microfone() {
   return (
     <div className="card">
       <div className="flex flex-col items-center gap-4">
-        <div className={`mb-2 flex h-24 w-24 items-center justify-center rounded-full transition-all duration-300 ${escutando ? 'animate-pulse bg-red-500' : 'bg-voxsus-primary'}`}>
+        <div className={`mb-2 flex h-24 w-24 items-center justify-center rounded-2xl transition-all duration-300 ${escutando ? 'animate-pulse bg-red-600 shadow-lg shadow-red-200' : 'bg-blue-700 shadow-xl shadow-blue-200'}`}>
           <button
             type="button"
             onClick={escutando ? pararEscuta : iniciarEscuta}
             aria-label={escutando ? 'Parar gravação' : 'Iniciar gravação por voz'}
             aria-pressed={escutando}
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-voxsus-primary shadow-lg transition-transform hover:scale-105"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-blue-800 shadow-lg transition-transform hover:scale-105"
           >
             {escutando ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
           </button>
         </div>
 
-        <p className="text-sm font-medium text-voxsus-primary">
+        <p className="text-sm font-medium text-white frase-destaque">
           {escutando ? 'Ouvindo... fale agora' : 'Toque no microfone para falar'}
         </p>
 
@@ -101,10 +101,10 @@ export function Microfone() {
         )}
 
         {texto && (
-          <div className="w-full rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
-            <span className="font-semibold">Você disse:</span>
+          <div className="w-full rounded-lg border border-blue-200 bg-blue-100 px-4 py-3 text-sm text-blue-950">
+            <span className="font-semibold frase-destaque">Você disse:</span>
             <span className="ml-2">{texto}</span>
-            <p className="mt-2 text-xs text-blue-700">
+            <p className="mt-2 text-xs text-blue-700 frase-destaque">
               Confira o texto no campo abaixo antes de enviar.
             </p>
           </div>
@@ -113,3 +113,7 @@ export function Microfone() {
     </div>
   )
 }
+
+
+
+

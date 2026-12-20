@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { History, RefreshCw, Trash2, MessageSquareText, Clock } from 'lucide-react'
 
 interface ItemHistorico {
@@ -39,8 +39,8 @@ export function Historico() {
             <History className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-800">Histórico da sessão</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="font-bold text-white frase-destaque">Histórico da sessão</h3>
+            <p className="text-xs text-blue-100 frase-destaque">
               {itens.length === 1 ? '1 interação registrada' : `${itens.length} interações registradas`}
             </p>
           </div>
@@ -49,7 +49,7 @@ export function Historico() {
           type="button"
           onClick={limparHistorico}
           disabled={itens.length === 0}
-          className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-blue-100 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Limpar histórico"
         >
           <Trash2 className="h-4 w-4" />
@@ -58,36 +58,36 @@ export function Historico() {
       </div>
 
       {itens.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
+        <div className="rounded-xl border border-dashed border-blue-200 bg-blue-100 px-4 py-8 text-center">
           <MessageSquareText className="mx-auto mb-3 h-9 w-9 text-slate-300" />
-          <p className="font-semibold text-slate-600">Nenhuma interação ainda.</p>
-          <p className="mt-1 text-xs text-slate-400">Suas perguntas e respostas aparecerão aqui.</p>
+          <p className="font-semibold text-blue-950">Nenhuma interação ainda.</p>
+          <p className="mt-1 text-xs text-blue-100">Suas perguntas e respostas aparecerão aqui.</p>
         </div>
       ) : (
         <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
           {itens.map((item, index) => (
-            <article key={`${item.timestamp.getTime()}-${index}`} className="rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-200 hover:shadow-sm">
+            <article key={`${item.timestamp.getTime()}-${index}`} className="rounded-xl border border-blue-200 bg-blue-100 p-3 transition hover:border-blue-200 hover:shadow-sm">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Pergunta</span>
-                <span className="flex items-center gap-1 text-xs text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wide text-white frase-destaque">Pergunta</span>
+                <span className="flex items-center gap-1 text-xs text-blue-100">
                   <Clock className="h-3 w-3" />
                   {item.timestamp.toLocaleTimeString('pt-BR')}
                 </span>
               </div>
-              <p className="mb-3 text-sm leading-relaxed text-slate-700">{item.pergunta}</p>
+              <p className="mb-3 text-sm leading-relaxed text-blue-950 frase-destaque">{item.pergunta}</p>
               <button
                 type="button"
                 onClick={() => setExpanded(expanded === index ? null : index)}
-                className="flex items-center gap-1.5 rounded-lg text-xs font-semibold text-teal-700 transition hover:text-teal-900 focus-visible:outline-2 focus-visible:outline-teal-700"
+                className="flex items-center gap-1.5 rounded-lg text-xs font-semibold text-blue-700 transition hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-blue-700"
                 aria-expanded={expanded === index}
               >
                 {expanded === index ? 'Ocultar resposta' : 'Ver resposta'}
                 <RefreshCw className={`h-3 w-3 transition-transform ${expanded === index ? 'rotate-180' : ''}`} />
               </button>
               {expanded === index && (
-                <div className="mt-3 rounded-lg border border-teal-100 bg-teal-50 p-3">
-                  <p className="mb-1 text-xs font-bold uppercase tracking-wide text-teal-800">Resposta</p>
-                  <p className="text-sm leading-relaxed text-slate-700">{item.resposta}</p>
+                <div className="mt-3 rounded-lg border border-blue-100 bg-blue-100 p-3">
+                  <p className="mb-1 text-xs font-bold uppercase tracking-wide text-white frase-destaque">Resposta</p>
+                  <p className="text-sm leading-relaxed text-blue-950 frase-destaque">{item.resposta}</p>
                 </div>
               )}
             </article>
@@ -97,3 +97,5 @@ export function Historico() {
     </div>
   )
 }
+
+
