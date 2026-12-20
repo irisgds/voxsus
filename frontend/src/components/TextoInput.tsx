@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react'
+﻿import { useState, useEffect, type FormEvent } from 'react'
 import { Edit3, Send } from 'lucide-react'
 
 export function TextoInput() {
@@ -40,7 +40,7 @@ export function TextoInput() {
     setErro(null)
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL?.replace(/\/$/, '') || ''}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ texto: pergunta }),
@@ -57,17 +57,17 @@ export function TextoInput() {
       try {
         data = JSON.parse(corpo)
       } catch {
-        throw new Error('O servidor retornou uma resposta inválida.')
+        throw new Error('O servidor retornou uma resposta invÃ¡lida.')
       }
 
       if (!response.ok) {
-        throw new Error(data.detail || data.erro || 'Não foi possível obter uma resposta.')
+        throw new Error(data.detail || data.erro || 'NÃ£o foi possÃ­vel obter uma resposta.')
       }
 
       const respostaFinal = data.resposta || data.response || data.mensagem
 
       if (!respostaFinal) {
-        throw new Error('A inteligência artificial não retornou uma resposta.')
+        throw new Error('A inteligÃªncia artificial nÃ£o retornou uma resposta.')
       }
 
       window.dispatchEvent(
@@ -87,7 +87,7 @@ export function TextoInput() {
           ? error.message
           : 'Erro inesperado ao enviar sua pergunta.'
 
-      setErro(`${mensagem} Verifique se o servidor está funcionando e tente novamente.`)
+      setErro(`${mensagem} Verifique se o servidor estÃ¡ funcionando e tente novamente.`)
     } finally {
       setEnviando(false)
     }
@@ -135,6 +135,7 @@ export function TextoInput() {
     </div>
   )
 }
+
 
 
 
