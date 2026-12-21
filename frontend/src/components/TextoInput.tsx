@@ -1,10 +1,10 @@
-﻿import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { Edit3, Send } from 'lucide-react'
 
 export function TextoInput() {
   const [texto, setTexto] = useState('')
   const [enviando, setEnviando] = useState(false)
-  const [erro, setErro] = useState<string | null>(null)
+      setErro(`${mensagem} Verifique se o servidor está funcionando e tente novamente.`)
 
   useEffect(() => {
     const receberTexto = (evento: Event) => {
@@ -14,7 +14,7 @@ export function TextoInput() {
         pergunta = pergunta.charAt(0).toLocaleUpperCase('pt-BR') + pergunta.slice(1)
         if (pergunta && !/[?!.]$/.test(pergunta)) pergunta += '?'
         setTexto(pergunta)
-        setErro(null)
+      setErro(`${mensagem} Verifique se o servidor está funcionando e tente novamente.`)
       }
     }
 
@@ -41,7 +41,7 @@ export function TextoInput() {
 
     window.dispatchEvent(new Event('voxsus-preparar-audio'))
     setEnviando(true)
-    setErro(null)
+      setErro(`${mensagem} Verifique se o servidor está funcionando e tente novamente.`)
 
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL?.replace(/\/$/, '') || ''}/api/chat`, {
@@ -61,17 +61,17 @@ export function TextoInput() {
       try {
         data = JSON.parse(corpo)
       } catch {
-        throw new Error('O servidor retornou uma resposta invÃƒÂ¡lida.')
+        throw new Error('O servidor retornou uma resposta inválida.')
       }
 
       if (!response.ok) {
-        throw new Error(data.detail || data.erro || 'NÃƒÂ£o foi possÃƒÂ­vel obter uma resposta.')
+        throw new Error(data.detail || data.erro || 'Não foi possível obter uma resposta.')
       }
 
       const respostaFinal = data.resposta || data.response || data.mensagem
 
       if (!respostaFinal) {
-        throw new Error('A inteligÃƒÂªncia artificial nÃƒÂ£o retornou uma resposta.')
+        throw new Error('A inteligência artificial não retornou uma resposta.')
       }
 
       window.dispatchEvent(
@@ -91,7 +91,7 @@ export function TextoInput() {
           ? error.message
           : 'Erro inesperado ao enviar sua pergunta.'
 
-      setErro(`${mensagem} Verifique se o servidor estÃƒÂ¡ funcionando e tente novamente.`)
+      setErro(`${mensagem} Verifique se o servidor está funcionando e tente novamente.`)
     } finally {
       setEnviando(false)
     }

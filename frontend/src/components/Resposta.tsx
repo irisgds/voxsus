@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Volume2, VolumeX, Play } from 'lucide-react'
 
 function prepararTextoParaFala(texto: string) {
@@ -47,7 +47,7 @@ export function Resposta() {
     const handler = (evento: Event) => {
       const detalhe = (evento as CustomEvent).detail
       const novaResposta =
-        detalhe?.resposta || 'Resposta recebida, mas o conteÃƒÂºdo nÃƒÂ£o foi identificado.'
+        detalhe?.resposta || 'Resposta recebida, mas o conteúdo não foi identificado.'
 
       setResposta(novaResposta)
     }
@@ -129,7 +129,7 @@ export function Resposta() {
       ) : (
         <div className="flex flex-col items-center gap-3 py-10 text-center text-blue-100">
             <p className="frase-destaque">Nenhuma resposta ainda.</p>
-            <p className="frase-destaque text-xs">FaÃ§a uma pergunta por voz ou texto.</p>
+            <p className="frase-destaque text-xs">Faça uma pergunta por voz ou texto.</p>
           </div>
       )}
     </div>
