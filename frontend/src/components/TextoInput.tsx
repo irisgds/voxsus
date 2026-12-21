@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { Edit3, Send } from 'lucide-react'
 
 export function TextoInput() {
@@ -10,7 +10,10 @@ export function TextoInput() {
     const receberTexto = (evento: Event) => {
       const detalhe = (evento as CustomEvent).detail
       if (detalhe?.texto) {
-        setTexto(detalhe.texto.charAt(0).toLocaleUpperCase('pt-BR') + detalhe.texto.slice(1))
+        let pergunta = detalhe.texto.trim()
+        pergunta = pergunta.charAt(0).toLocaleUpperCase('pt-BR') + pergunta.slice(1)
+        if (pergunta && !/[?!.]$/.test(pergunta)) pergunta += '?'
+        setTexto(pergunta)
         setErro(null)
       }
     }

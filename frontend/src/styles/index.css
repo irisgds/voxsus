@@ -311,3 +311,37 @@ main > section[aria-label="Recursos da plataforma"] > div p {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+
+.frase-destaque.historico-resposta-texto {
+    color: #172554 !important;
+}
+/* VOXSUS - TEXTO DA RESPOSTA NO HISTORICO */
+.frase-destaque.historico-resposta-texto {
+    color: #172554 !important;
+}
+ /* VOXSUS - CONTRASTE E ALINHAMENTO DO HISTORICO */
+.card .historico-vazio p {
+    color: #123B60 !important;
+    text-align: center !important;
+}
+
+.card .historico-frase-texto {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0.65rem 0.85rem !important;
+    border: 1.5px solid #9CC5EA !important;
+    border-radius: 0.65rem !important;
+    background: #FFFFFF !important;
+    color: #123B60 !important;
+    text-align: left !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere !important;
+    white-space: pre-wrap !important;
+}
+
+.card article > div.rounded-lg.bg-blue-100 {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}

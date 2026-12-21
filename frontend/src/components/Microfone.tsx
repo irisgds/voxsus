@@ -23,7 +23,9 @@ export function Microfone() {
     recognition.interimResults = false
 
     recognition.onresult = (event: any) => {
-      const resultado = event.results[0][0].transcript.trim()
+      let resultado = event.results[0][0].transcript.trim()
+      resultado = resultado.charAt(0).toLocaleUpperCase('pt-BR') + resultado.slice(1)
+      if (resultado && !/[?!.]$/.test(resultado)) resultado += '?'
 
       setTexto(resultado)
       setErro(null)

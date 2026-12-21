@@ -58,23 +58,23 @@ export function Historico() {
       </div>
 
       {itens.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-blue-200 bg-blue-100 px-4 py-8 text-center">
-          <MessageSquareText className="mx-auto mb-3 h-9 w-9 text-slate-300" />
+        <div className="historico-vazio w-full rounded-xl border border-dashed border-blue-200 bg-blue-100 px-4 py-8 text-center flex flex-col items-center justify-center">
+          <MessageSquareText className="mx-auto mb-3 h-9 w-9 text-blue-700" />
           <p className="font-semibold text-blue-950">Nenhuma interação ainda.</p>
-          <p className="mt-1 text-xs text-blue-100">Suas perguntas e respostas aparecerão aqui.</p>
+          <p className="mt-1 text-center text-xs leading-relaxed text-blue-900">Suas perguntas e respostas aparecerão aqui.</p>
         </div>
       ) : (
         <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
           {itens.map((item, index) => (
             <article key={`${item.timestamp.getTime()}-${index}`} className="rounded-xl border border-blue-200 bg-blue-100 p-3 transition hover:border-blue-200 hover:shadow-sm">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wide text-white frase-destaque">Pergunta</span>
+                <span className="text-xs font-bold uppercase tracking-wide text-blue-950">Pergunta</span>
                 <span className="flex items-center gap-1 text-xs text-blue-100">
                   <Clock className="h-3 w-3" />
                   {item.timestamp.toLocaleTimeString('pt-BR')}
                 </span>
               </div>
-              <p className="mb-3 text-sm leading-relaxed text-blue-950 frase-destaque">{item.pergunta}</p>
+              <p className="historico-frase-texto mb-3 block w-full text-left text-sm leading-relaxed">{item.pergunta}</p>
               <button
                 type="button"
                 onClick={() => setExpanded(expanded === index ? null : index)}
@@ -85,9 +85,9 @@ export function Historico() {
                 <RefreshCw className={`h-3 w-3 transition-transform ${expanded === index ? 'rotate-180' : ''}`} />
               </button>
               {expanded === index && (
-                <div className="mt-3 rounded-lg border border-blue-100 bg-blue-100 p-3">
-                  <p className="mb-1 text-xs font-bold uppercase tracking-wide text-white frase-destaque">Resposta</p>
-                  <p className="text-sm leading-relaxed text-blue-950 frase-destaque">{item.resposta}</p>
+                <div className="mt-3 w-full rounded-lg border border-blue-100 bg-blue-100 p-3">
+                  <p className="mb-1 text-xs font-bold uppercase tracking-wide text-blue-950">Resposta</p>
+                  <p className="historico-frase-texto block w-full text-left text-sm leading-relaxed">{item.resposta}</p>
                 </div>
               )}
             </article>
