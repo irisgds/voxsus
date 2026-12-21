@@ -345,3 +345,8 @@ main > section[aria-label="Recursos da plataforma"] > div p {
     width: 100% !important;
     box-sizing: border-box !important;
 }
+/* VOXSUS - CORRECAO DO TEXTO TRANSCRITO DO MICROFONE */
+.card .bg-blue-100 p,
+.card .bg-blue-100 span {
+    color: #172554 !important;
+}

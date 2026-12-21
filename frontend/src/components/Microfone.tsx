@@ -104,9 +104,9 @@ export function Microfone() {
 
         {texto && (
           <div className="w-full rounded-lg border border-blue-200 bg-blue-100 px-4 py-3 text-sm text-blue-950">
-            <span className="font-semibold frase-destaque">Você disse:</span>
+            <span className="font-semibold text-blue-950">Você disse:</span>
             <span className="ml-2">{texto}</span>
-            <p className="mt-2 text-xs text-blue-700 frase-destaque">
+            <p className="mt-2 text-xs text-blue-700">
               Confira o texto no campo abaixo antes de enviar.
             </p>
           </div>

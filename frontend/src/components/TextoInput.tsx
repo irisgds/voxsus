@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react'
+﻿import { useState, useEffect, type FormEvent } from 'react'
 import { Edit3, Send } from 'lucide-react'
 
 export function TextoInput() {
@@ -39,6 +39,7 @@ export function TextoInput() {
 
     setTexto(pergunta)
 
+    window.dispatchEvent(new Event('voxsus-preparar-audio'))
     setEnviando(true)
     setErro(null)
 
@@ -60,17 +61,17 @@ export function TextoInput() {
       try {
         data = JSON.parse(corpo)
       } catch {
-        throw new Error('O servidor retornou uma resposta invÃ¡lida.')
+        throw new Error('O servidor retornou uma resposta invÃƒÂ¡lida.')
       }
 
       if (!response.ok) {
-        throw new Error(data.detail || data.erro || 'NÃ£o foi possÃ­vel obter uma resposta.')
+        throw new Error(data.detail || data.erro || 'NÃƒÂ£o foi possÃƒÂ­vel obter uma resposta.')
       }
 
       const respostaFinal = data.resposta || data.response || data.mensagem
 
       if (!respostaFinal) {
-        throw new Error('A inteligÃªncia artificial nÃ£o retornou uma resposta.')
+        throw new Error('A inteligÃƒÂªncia artificial nÃƒÂ£o retornou uma resposta.')
       }
 
       window.dispatchEvent(
@@ -90,7 +91,7 @@ export function TextoInput() {
           ? error.message
           : 'Erro inesperado ao enviar sua pergunta.'
 
-      setErro(`${mensagem} Verifique se o servidor estÃ¡ funcionando e tente novamente.`)
+      setErro(`${mensagem} Verifique se o servidor estÃƒÂ¡ funcionando e tente novamente.`)
     } finally {
       setEnviando(false)
     }
@@ -138,6 +139,7 @@ export function TextoInput() {
     </div>
   )
 }
+
 
 
 
