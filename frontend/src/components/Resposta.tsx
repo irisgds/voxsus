@@ -9,7 +9,7 @@ function prepararTextoParaFala(texto: string) {
     .replace(/\*\*(.*?)\*\*/g, '$1')
     .replace(/__(.*?)__/g, '$1')
     .replace(/[*_~#]/g, '')
-    .replace(/^\s*[-•]\s+/gm, '')
+    .replace(/^\s*[-â€¢]\s+/gm, '')
     .replace(/^\s*\d+\.\s+/gm, '')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{2,}/g, '. ')
@@ -46,7 +46,7 @@ export function Resposta() {
     const handler = (evento: Event) => {
       const detalhe = (evento as CustomEvent).detail
       const novaResposta =
-        detalhe?.resposta || 'Resposta recebida, mas o conteúdo não foi identificado.'
+        detalhe?.resposta || 'Resposta recebida, mas o conteÃºdo nÃ£o foi identificado.'
 
       setResposta(novaResposta)
     }
@@ -116,10 +116,10 @@ export function Resposta() {
           )}
         </div>
       ) : (
-        <div className="py-10 text-center text-blue-100 frase-destaque">
-          <p>Nenhuma resposta ainda.</p>
-          <p className="mt-2 text-xs">Faça uma pergunta por voz ou texto.</p>
-        </div>
+        <div className="flex flex-col items-center gap-3 py-10 text-center text-blue-100">
+            <p className="frase-destaque">Nenhuma resposta ainda.</p>
+            <p className="frase-destaque text-xs">Faça uma pergunta por voz ou texto.</p>
+          </div>
       )}
     </div>
   )
