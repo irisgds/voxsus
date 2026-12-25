@@ -1,0 +1,7 @@
+﻿.vercel/
+.env.local
+.env.*.local
+
+# Backups locais - nao publicar
+*.backup
+*.backup-*
